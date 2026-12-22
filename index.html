@@ -106,7 +106,41 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
-  </style>
+  
+    /* Portrait, listening area and curated article cards */
+    .intro { grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr); align-items: center; gap: 58px; padding-block: 66px 58px; }
+    .portrait { margin: 0; width: 100%; overflow: hidden; border-radius: 16px; background: var(--accent-bg); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 72%; }
+    .elsewhere { border-left: 0; padding: 0; margin-top: 26px; }
+    .elsewhere h2 { margin-bottom: 8px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 5px 16px; }
+    .socials a, .socials a:last-child { border: 0; padding: 5px 0; font-size: .89rem; min-height: 40px; }
+    .socials .detail { display: none; }
+    .listen-button { display: inline-flex; align-items: center; gap: 10px; color: var(--surface); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 10px 18px; font-size: .9rem; font-weight: 700; }
+    .listen-button:hover { opacity: .88; }
+    @media (prefers-color-scheme: dark) { .listen-button { color: #172019; } }
+    .actions { margin-top: 23px; }
+    .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .post:not(.post-featured) .post-body { justify-content: flex-start; gap: 12px; }
+    .post:not(.post-featured) h3 { font-size: clamp(1.65rem, 2.65vw, 2.25rem); }
+    .post:not(.post-featured) .read { margin-top: auto; padding-top: 8px; }
+    .post-date { color: var(--muted); font-size: .8rem; }
+    .music { margin-top: 64px; }
+    .music-inner { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 32px; align-items: start; }
+    .music-copy { padding: 15px 0; }
+    .music-copy h3 { font-size: clamp(1.8rem,3.5vw,2.55rem); margin-bottom: 12px; }
+    .music-copy p { color: var(--muted); max-width: 42ch; margin-bottom: 22px; }
+    .spotify-frame { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; background: var(--accent-bg); }
+    @media (max-width: 800px) { .intro { gap: 34px; } .posts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 620px) {
+      .masthead { flex-wrap: wrap; } .masthead nav { gap: 13px; }
+      .intro { grid-template-columns: 1fr; gap: 26px; padding-block: 43px; }
+      .portrait { max-width: 390px; }
+      .socials { display: flex; gap: 4px 15px; }
+      .posts,.music-inner { grid-template-columns: 1fr; }
+      .music { margin-top: 48px; }
+    }
+</style>
 </head>
 <body>
   <a class="skip" href="#writing">Skip to writing</a>
@@ -116,6 +150,7 @@
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#writing">Writing</a>
+        <a href="#music">Music</a>
       </nav>
     </header>
     <main>
@@ -124,7 +159,7 @@
           <p class="eyebrow">A personal journal</p>
           <h1 id="intro-title">Notes from a <em>curious mind.</em></h1>
           <p class="bio">Hi, I'm <strong>Siddharth.</strong> I'm a software engineer, independent musician (I release music as <strong>aldesiddharth</strong>), and someone who loves getting lost in the mountains and looking up at the night sky. This is my own little corner of the internet to write about science, technology, music, travel, and the questions that keep me curious.</p>
-        </div>
+          <div class="actions"><a class="listen-button" href="#music"><span aria-hidden="true">▶</span> Listen to my music</a></div>
         <aside class="elsewhere" aria-labelledby="elsewhere-heading">
           <h2 id="elsewhere-heading">Find me elsewhere</h2>
           <!-- Official artist profile and social links. -->
@@ -135,11 +170,13 @@
             <a href="https://github.com/aldesiddharth" target="_blank" rel="noopener noreferrer"><span>GitHub <span class="detail">· Code</span></span><span class="external" aria-hidden="true">↗</span></a>
           </div>
         </aside>
+        </div>
+        <figure class="portrait"><img src="./assets/portrait.webp" alt="Siddharth sitting beside a stream in a sunlit forest" width="1536" height="2048" fetchpriority="high"></figure>
       </section>
       <section id="writing" aria-labelledby="writing-heading">
         <div class="section-head">
           <h2 id="writing-heading">Writing</h2>
-          <p class="count" id="post-count" aria-live="polite">1 article</p>
+          <p class="count" id="post-count" aria-live="polite">4 articles</p>
         </div>
         <div class="posts" id="posts">
           <!-- Curated cards always work, including when JavaScript or GitHub's API is unavailable.
@@ -153,6 +190,44 @@
               <span class="read">Read article <span aria-hidden="true">→</span></span>
             </div>
           </a>
+          <a class="post" href="./The%20Marvelous%20Ability%20of%20Your%20Brain%20to%20Comprehend%20Space%20and%20Time/index.html" data-path="The Marvelous Ability of Your Brain to Comprehend Space and Time/index.html">
+            <div class="post-body">
+              <span class="post-category">Neuroscience · Interactive essay</span>
+              <h3>The Marvelous Ability of Your Brain to Comprehend Space and Time</h3>
+              <p>Explore the brain&#x27;s cognitive maps, space and the way we experience time through interactive demonstrations.</p>
+              
+              <span class="read">Read article <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="post" href="./The%20Strange%20Thing%20About%20Heartbreak/index.html" data-path="The Strange Thing About Heartbreak/index.html">
+            <div class="post-body">
+              <span class="post-category">Personal essay</span>
+              <h3>The strange thing about heartbreak</h3>
+              <p>On the quiet grief of losing a future that never quite existed, and learning to coexist with the ache.</p>
+              <time class="post-date" datetime="2025-12-10">Dec 10, 2025</time>
+              <span class="read">Read article <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="post" href="./Love%2C%20Time%2C%20and%20the%20Quiet%20After/index.html" data-path="Love, Time, and the Quiet After/index.html">
+            <div class="post-body">
+              <span class="post-category">Personal essay</span>
+              <h3>Love, Time, and the Quiet After</h3>
+              <p>Is love immune to decay? A reflection on denial, acceptance and what remains when love changes state.</p>
+              <time class="post-date" datetime="2025-11-06">Nov 6, 2025</time>
+              <span class="read">Read article <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="music" id="music" aria-labelledby="music-heading">
+        <div class="section-head"><h2 id="music-heading">Music</h2></div>
+        <div class="music-inner">
+          <div class="music-copy">
+            <h3>Listen to aldesiddharth.</h3>
+            <p>My songs, released independently. Press play in the Spotify player, or open my artist profile to listen and follow.</p>
+            <a class="listen-button" href="https://open.spotify.com/artist/4B4eJsng6v4c88nCIjPABw" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Open in Spotify</a>
+          </div>
+          <iframe class="spotify-frame" title="Listen to aldesiddharth on Spotify" src="https://open.spotify.com/embed/artist/4B4eJsng6v4c88nCIjPABw?utm_source=generator" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
       </section>
     </main>
@@ -225,3 +300,4 @@
   </script>
 </body>
 </html>
+

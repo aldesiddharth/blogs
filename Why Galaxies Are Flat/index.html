@@ -294,9 +294,18 @@
     .readout div{display:flex;justify-content:space-between;align-items:baseline}
   }
 </style>
+
+<style>
+.journal-nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 22px; padding:13px 0; border-bottom:1px solid currentColor; border-color:rgba(110,128,155,.35); font:500 14px/1.5 system-ui,sans-serif; }
+.journal-nav a { display:inline-flex; align-items:center; gap:8px; color:inherit; text-decoration:none; padding:4px 0; }
+.journal-nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+.journal-nav a:focus-visible { outline:2px solid #888; outline-offset:4px; }
+.journal-nav-end { margin:30px 0 0; border-bottom:0; border-top:1px solid rgba(110,128,155,.35); }
+</style>
 </head>
 <body>
 <div class="wrap">
+<nav class="journal-nav" aria-label="Journal navigation"><a href="../index.html">← Back to journal</a><a href="../index.html#writing">All articles</a></nav>
 
   <!-- ================= HERO ================= -->
   <header class="hero">
@@ -571,6 +580,7 @@
   </div>
 
   <footer>Diagrams are schematics, not simulations: particle counts, sizes and timescales are compressed so the mechanism is visible. Real galaxy formation takes billions of years and involves gas inflows, star formation, supernovae and mergers on top of the spin-plus-cooling core shown here.</footer>
+<nav class="journal-nav journal-nav-end" aria-label="End of article navigation"><a href="../index.html">← Back to journal</a><a href="../index.html#writing">Browse all articles</a></nav>
 </div>
 
 <script>
@@ -1125,3 +1135,4 @@
 </script>
 </body>
 </html>
+
