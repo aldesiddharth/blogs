@@ -146,6 +146,69 @@
       .posts,.music-inner { grid-template-columns: 1fr; }
       .music { margin-top: 48px; }
     }
+
+    /* Upcoming single announcement */
+    .release-trigger {
+      appearance: none; font: inherit; font-weight: 700; font-size: .89rem;
+      color: var(--accent); background: none; border: 0; padding: 11px 0 0;
+      text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+      display: block; text-align: left;
+    }
+    .release-trigger:hover { opacity: .8; }
+    .release-modal {
+      --release-ink: #421225;
+      --release-paper: #fff3e4;
+      box-sizing: border-box; width: min(880px, calc(100% - 32px)); max-width: none;
+      max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+      margin: auto; padding: 0; border: 1px solid #ffffff55; border-radius: 18px;
+      background: var(--release-paper); color: var(--release-ink);
+      box-shadow: 0 24px 100px #160c0bc0; overflow: auto;
+      overscroll-behavior: contain;
+      color-scheme: light;
+    }
+    .release-modal[open] { animation: release-in .28s cubic-bezier(.2,.7,.2,1) both; }
+    .release-modal::backdrop { background: rgba(23,18,16,.74); backdrop-filter: blur(6px); }
+    @keyframes release-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+    html:has(.release-modal[open]) { overflow: hidden; }
+    .release-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; position: relative; }
+    .release-image-wrap { display: grid; place-items: center; background: #eeb184; }
+    .release-art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+    .release-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 50px 36px 40px; gap: 14px; }
+    .release-status { font-size: .77rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: #88432d; }
+    .release-title { font-family: var(--serif); font-size: clamp(3rem, 6vw, 4.8rem); line-height: .95; letter-spacing: -.045em; font-weight: 600; }
+    .release-artist { font-size: 1rem; font-weight: 600; color: #7b3b45; }
+    .release-quote { font-family: var(--serif); font-size: 1.32rem; font-style: italic; line-height: 1.4; max-width: 27ch; margin-block: 2px 6px; }
+    .release-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
+    .release-spotify {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: .9rem;
+      color: #fff7ef; background: #50132c; border: 1px solid #50132c; line-height: 1.2; min-height: 46px;
+    }
+    .release-spotify:hover { background: #741b3e; }
+    .release-dismiss {
+      appearance: none; background: transparent; color: #6f3b44; border: 0;
+      cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
+      font: inherit; font-size: .87rem; font-weight: 600; padding: 8px 0; min-height: 40px;
+    }
+    .release-close {
+      appearance: none; position: absolute; z-index: 1; top: 10px; right: 10px;
+      display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #42122522;
+      border-radius: 50%; background: #fff4e5; color: #421225; cursor: pointer;
+      font-family: system-ui, sans-serif; font-size: 27px; line-height: 1; box-shadow: 0 3px 12px #2b0d2119;
+    }
+    .release-close:hover { background: #f4d6bf; }
+    .release-modal button:focus-visible, .release-modal a:focus-visible, .release-trigger:focus-visible { outline: 2px solid #a04a2e; outline-offset: 4px; }
+    @media (max-width: 650px) {
+      .release-grid { grid-template-columns: 1fr; }
+      .release-art { width: min(100%, 330px, 44vh); width: min(100%, 330px, 44dvh); }
+      .release-copy { gap: 8px; padding: 23px 25px 20px; }
+      .release-title { font-size: clamp(2.65rem, 10vw, 3.6rem); }
+      .release-quote { font-size: 1.18rem; margin-block: 3px 5px; }
+      .release-actions { gap: 4px; }
+      .release-spotify { width: 100%; }
+      .release-close { width: 42px; height: 42px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .release-modal[open] { animation: none; } }
 </style>
 </head>
 <body>
@@ -247,6 +310,7 @@
             <h3>Listen to aldesiddharth.</h3>
             <p>My songs, released independently. Press play in the Spotify player, or open my artist profile to listen and follow.</p>
             <a class="listen-button" href="https://open.spotify.com/artist/4B4eJsng6v4c88nCIjPABw" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Open in Spotify</a>
+            <button class="release-trigger" id="release-trigger" type="button" aria-haspopup="dialog">Upcoming single: I Want Two</button>
           </div>
           <iframe class="spotify-frame" title="Listen to aldesiddharth on Spotify" src="https://open.spotify.com/embed/artist/4B4eJsng6v4c88nCIjPABw?utm_source=generator" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
@@ -347,6 +411,44 @@
         count.textContent = total + (total === 1 ? " article" : " articles");
       } catch (_) { /* Keep the static article cards if discovery fails. */ }
     }());
+  </script>
+
+  <!-- Upcoming release: change the status/link here when the single is released. -->
+  <dialog id="release-modal" class="release-modal" aria-labelledby="release-title" aria-describedby="release-description">
+    <div class="release-grid">
+      <button type="button" class="release-close" data-release-dismiss aria-label="Close release announcement" autofocus>&times;</button>
+      <div class="release-image-wrap">
+        <img class="release-art" src="./assets/music/i-want-two.webp" alt="I Want Two album cover by aldesiddharth: a smiling couple with a painting and flowers" width="1254" height="1254" fetchpriority="high">
+      </div>
+      <div class="release-copy">
+        <p class="release-status">Coming soon · New single</p>
+        <h2 class="release-title" id="release-title">I Want Two</h2>
+        <p class="release-artist">aldesiddharth</p>
+        <p class="release-quote" id="release-description">“One life to learn you by heart, one where I know you from the start.”</p>
+        <div class="release-actions">
+          <a class="release-spotify" href="https://open.spotify.com/artist/4B4eJsng6v4c88nCIjPABw" target="_blank" rel="noopener noreferrer">Follow on Spotify <span aria-hidden="true">↗</span></a>
+          <button class="release-dismiss" data-release-dismiss type="button">Continue to the journal</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById("release-modal");
+      const trigger = document.getElementById("release-trigger");
+      if (!dialog || typeof dialog.showModal !== "function") {
+        if (trigger) trigger.hidden = true;
+        return;
+      }
+      const open = () => { if (!dialog.open) dialog.showModal(); };
+      const close = () => { if (dialog.open) dialog.close(); };
+      dialog.querySelectorAll("[data-release-dismiss]").forEach(button => button.addEventListener("click", close));
+      dialog.querySelector(".release-spotify").addEventListener("click", close);
+      dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
+      trigger.addEventListener("click", open);
+      // Opens on each homepage load; closing it leaves the journal usable.
+      open();
+    })();
   </script>
 </body>
 </html>
