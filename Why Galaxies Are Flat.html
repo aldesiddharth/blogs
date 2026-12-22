@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Why Galaxies Are Flat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#e9edf6;
+    --bg2:#dde4f2;
+    --surface:#f7f9ff;
+    --surface2:#ffffff;
+    --ink:#101830;
+    --muted:#4c5878;
+    --faint:#7783a6;
+    --line:#c4cde3;
+    --amber:#b97a0e;
+    --amber-bright:#f2b544;
+    --cyan:#0e7ea6;
+    --cyan-bright:#4cc9e8;
+    --coral:#d94f2b;
+    --coral-bright:#ff7a59;
+    --violet:#6d4fc2;
+    --panel:#070d21;
+    --panel2:#0b1430;
+    --panel-ink:#e8edff;
+    --panel-muted:#9aa8d0;
+    --good:#177a4c;
+    --bad:#c23a22;
+    --shadow:0 18px 44px rgba(16,24,60,.16);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#05081a;
+      --bg2:#090f2a;
+      --surface:#0c1330;
+      --surface2:#101a3e;
+      --ink:#edf1ff;
+      --muted:#aebadd;
+      --faint:#7f8cba;
+      --line:#26336b;
+      --amber:#f2b544;
+      --cyan:#4cc9e8;
+      --coral:#ff8a6b;
+      --violet:#b39dff;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+      --good:#4ade9e;
+      --bad:#ff8a75;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 85% -80px, rgba(76,201,232,.20), transparent 60%),
+      radial-gradient(800px 520px at -10% 420px, rgba(242,181,68,.16), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg2) 55%, var(--bg));
+    color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  h1,h2,h3{font-family:"Newsreader", Georgia, serif;line-height:1.08;font-weight:600;margin:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;
+    padding:5px 13px;background:var(--surface);
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber-bright);box-shadow:0 0 0 3px rgba(242,181,68,.25)}
+  h1{font-size:clamp(2.5rem,7.2vw,4.4rem);letter-spacing:-.015em;margin:20px 0 16px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--amber)}
+  .lead{font-size:clamp(1.08rem,2.6vw,1.3rem);color:var(--muted);max-width:58ch}
+  .lead strong{color:var(--ink);font-weight:600}
+
+  .answer{
+    margin-top:28px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);
+  }
+  .answer h2{font-size:1.25rem;margin-bottom:14px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{display:flex;gap:12px}
+  .step .n{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;
+    background:var(--ink);color:var(--bg);
+  }
+  .step p{font-size:.97rem;color:var(--muted)}
+  .step p strong{color:var(--ink)}
+  .formula{
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.92rem;
+  }
+  .chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:4px 13px}
+  .chip.a{color:var(--amber);border-color:currentColor}
+  .chip.c{color:var(--cyan);border-color:currentColor}
+  .formula .op{color:var(--faint)}
+
+  /* ---------- diagram panels ---------- */
+  .panel{
+    margin-top:26px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid #22306b;border-radius:var(--radius);box-shadow:var(--shadow);
+    color:var(--panel-ink);overflow:hidden;
+  }
+  .panel canvas{display:block;width:100%}
+  .panel-bar{
+    display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;
+    padding:16px 20px 20px;border-top:1px solid rgba(140,160,230,.22);
+  }
+  .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ctl label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.05em;color:var(--panel-muted);text-transform:uppercase}
+  .ctl .val{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--amber-bright);min-width:9ch}
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;height:36px;background:transparent;cursor:pointer;width:190px;max-width:56vw;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:rgba(150,170,240,.4)}
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;margin-top:-9.5px;
+    background:var(--amber-bright);border:3px solid #0b1430;box-shadow:0 0 0 2px var(--amber-bright);
+  }
+  input[type="range"]::-moz-range-track{height:5px;border-radius:3px;background:rgba(150,170,240,.4)}
+  input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--amber-bright);border:3px solid #0b1430;box-shadow:0 0 0 2px var(--amber-bright)}
+  input[type="range"]:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px;border-radius:8px}
+  .seg{display:inline-flex;border:1px solid rgba(150,170,240,.45);border-radius:999px;padding:3px;gap:2px}
+  .seg button{
+    border:0;background:transparent;color:var(--panel-muted);font:inherit;font-size:.92rem;font-weight:600;
+    padding:6px 16px;border-radius:999px;cursor:pointer;min-height:36px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--amber-bright);color:#1a1206}
+  .seg button:focus-visible, .btn:focus-visible, .preset:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
+  .btn{
+    border:1px solid rgba(150,170,240,.55);background:rgba(76,201,232,.12);color:var(--panel-ink);
+    font:inherit;font-size:.95rem;font-weight:600;padding:8px 20px;border-radius:999px;cursor:pointer;min-height:40px;
+  }
+  .btn:hover{background:rgba(76,201,232,.24)}
+  .btn.primary{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1206}
+  .btn.primary:hover{background:#ffc95e}
+  .caption{padding:0 20px 18px;color:var(--panel-muted);font-size:.93rem;max-width:72ch}
+  .caption strong{color:var(--panel-ink)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:64px}
+  .sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:14px}
+  .sec-num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:1rem;font-weight:600}
+  h2.sec{font-size:clamp(1.7rem,4.6vw,2.4rem);letter-spacing:-.01em}
+  .prose{max-width:68ch;color:var(--muted);display:grid;gap:14px}
+  .prose strong{color:var(--ink)}
+  .prose .hl-amber{color:var(--amber);font-weight:600}
+  .prose .hl-cyan{color:var(--cyan);font-weight:600}
+
+  .presets{display:flex;flex-wrap:wrap;gap:9px;padding:18px 20px 4px}
+  .preset{
+    border:1px solid rgba(150,170,240,.5);background:transparent;color:var(--panel-ink);
+    font:inherit;font-size:.9rem;font-weight:600;padding:7px 15px;border-radius:999px;cursor:pointer;min-height:38px;
+  }
+  .preset:hover{border-color:var(--amber-bright);color:var(--amber-bright)}
+  .preset[aria-pressed="true"]{background:var(--amber-bright);color:#1a1206;border-color:var(--amber-bright)}
+  .lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px;padding:14px 20px 6px}
+  .lab-controls .ctl{justify-content:space-between}
+  .lab-controls input[type="range"]{flex:1;min-width:110px}
+  .lab-foot{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:12px 20px 20px}
+  .lab-foot .ctl{flex:1;min-width:240px}
+  .lab-foot input[type="range"]{flex:1}
+  .readout{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(140,160,230,.25);
+    border-top:1px solid rgba(140,160,230,.25);
+  }
+  .readout div{background:rgba(7,13,33,.55);padding:13px 20px}
+  .readout .k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--panel-muted)}
+  .readout .v{font-size:1.22rem;font-weight:700;margin-top:2px}
+  .readout .v.amber{color:var(--amber-bright)}
+  .verdict{padding:16px 20px 20px;color:var(--panel-muted);font-size:.98rem;border-top:1px solid rgba(140,160,230,.25)}
+  .verdict strong{color:var(--panel-ink)}
+
+  .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);
+  }
+  .card h3{font-size:1.3rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.98rem}
+  .card p + p{margin-top:10px}
+  .card p strong{color:var(--ink)}
+  .eq{
+    font-family:"IBM Plex Mono",monospace;font-size:1.05rem;text-align:center;
+    background:var(--surface2);border:1px dashed var(--line);border-radius:12px;
+    padding:14px 10px;margin:16px 0;color:var(--ink);
+  }
+  .eq small{display:block;font-size:.78rem;color:var(--faint);margin-top:6px;letter-spacing:.02em}
+
+  /* direction diagram */
+  .dir-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 0}
+  .dir-tabs button{
+    font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;min-height:42px;
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    padding:8px 18px;border-radius:999px;
+  }
+  .dir-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .dir-tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .dir-box{
+    margin-top:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid #22306b;border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:10px 14px 4px;color:var(--panel-ink);
+  }
+  .dir-box svg{width:100%;height:auto;display:block}
+  .dir-text{padding:6px 10px 18px;color:var(--panel-muted);max-width:70ch}
+  .dir-text strong{color:var(--panel-ink)}
+  .dir-text .ok{color:#4ade9e;font-weight:700}
+  .dir-text .no{color:var(--coral-bright);font-weight:700}
+
+  /* anatomy */
+  .layers{display:flex;flex-wrap:wrap;gap:9px;padding:18px 20px 4px}
+  .layer-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(150,170,240,.5);background:transparent;color:var(--panel-ink);
+    font:inherit;font-size:.9rem;font-weight:600;padding:7px 15px;border-radius:999px;cursor:pointer;min-height:38px;
+  }
+  .layer-btn .sw{width:11px;height:11px;border-radius:50%}
+  .layer-btn[aria-pressed="false"]{opacity:.42}
+  .layer-btn:focus-visible{outline:2px solid var(--cyan-bright);outline-offset:2px}
+  .anatomy-svg{width:100%;height:auto;display:block}
+  .layer-desc{padding:4px 20px 20px;color:var(--panel-muted);max-width:74ch;font-size:.98rem}
+  .layer-desc strong{color:var(--panel-ink)}
+
+  /* exceptions */
+  .exc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+  .exc-grid .panel{margin-top:0}
+
+  /* quiz */
+  .quiz{display:grid;gap:18px;margin-top:24px}
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .q h3{font-size:1.18rem;font-family:"IBM Plex Sans",sans-serif;font-weight:600;line-height:1.4}
+  .q .opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .q .opts button{
+    font:inherit;font-size:.93rem;font-weight:600;cursor:pointer;min-height:40px;
+    border:1px solid var(--line);background:var(--surface2);color:var(--ink);
+    padding:8px 17px;border-radius:999px;
+  }
+  .q .opts button:hover{border-color:var(--amber)}
+  .q .opts button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .q .opts button.right{background:var(--good);border-color:var(--good);color:#fff}
+  .q .opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+  .q .fb{margin-top:13px;color:var(--muted);font-size:.96rem;display:none}
+  .q .fb.show{display:block}
+  .q .fb strong{color:var(--ink)}
+
+  .recap{
+    margin-top:64px;border-radius:var(--radius);padding:30px 28px;color:var(--panel-ink);
+    background:
+      radial-gradient(560px 300px at 88% 0%, rgba(242,181,68,.28), transparent 60%),
+      radial-gradient(560px 300px at 0% 110%, rgba(76,201,232,.24), transparent 60%),
+      linear-gradient(160deg,#101c48,#070d21);
+    border:1px solid #22306b;box-shadow:var(--shadow);
+  }
+  .recap h2{font-size:clamp(1.6rem,4.4vw,2.2rem);margin-bottom:12px}
+  .recap p{color:var(--panel-muted);max-width:66ch}
+  .recap p strong{color:var(--panel-ink)}
+  .recap .big{font-family:"Newsreader",serif;font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.35;color:var(--panel-ink);max-width:34ch;margin-bottom:14px}
+  footer{margin-top:34px;color:var(--faint);font-size:.88rem;max-width:70ch}
+
+  @media (max-width:760px){
+    .steps{grid-template-columns:1fr}
+    .two-col,.exc-grid{grid-template-columns:1fr}
+    .lab-controls{grid-template-columns:1fr}
+    .readout{grid-template-columns:1fr 1fr 1fr}
+    .readout div{padding:11px 13px}
+    .readout .v{font-size:1.02rem}
+    .hero{padding-top:30px}
+    section{margin-top:50px}
+    .panel-bar{gap:12px}
+    input[type="range"]{width:150px}
+  }
+  @media (max-width:420px){
+    .readout{grid-template-columns:1fr}
+    .readout div{display:flex;justify-content:space-between;align-items:baseline}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="pill"><span class="dot"></span>ASTROPHYSICS, IN PLAIN ENGLISH</span>
+    <h1>Why are galaxies <em>flat</em>, not spheres?</h1>
+    <p class="lead">Short answer: <strong>spin, plus gas that can cool.</strong> A galaxy's gas can radiate away its heat and collapse — but it can't easily get rid of its rotation. So it collapses in the one direction spin doesn't protect: <strong>up-and-down</strong>. What's left is a disc.</p>
+
+    <div class="panel" aria-label="Interactive galaxy viewer">
+      <canvas id="heroCanvas" height="380" role="img" aria-label="A rotating spiral galaxy made of stars. Use the view angle slider to tilt it from face-on to edge-on, and the shape toggle to compare a disc with a sphere."></canvas>
+      <div class="panel-bar">
+        <div class="ctl">
+          <label for="tilt">View angle</label>
+          <input type="range" id="tilt" min="0" max="88" value="58" step="1">
+          <span class="val" id="tiltVal">Tilted</span>
+        </div>
+        <div class="ctl">
+          <label>Same stars, arranged as</label>
+          <div class="seg" role="group" aria-label="Galaxy shape">
+            <button type="button" id="shapeDisc" aria-pressed="true">A disc</button>
+            <button type="button" id="shapeSphere" aria-pressed="false">A sphere</button>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Drag the view angle to edge-on: a real spiral like the Milky Way nearly vanishes into a line — roughly <strong>100,000 light-years wide</strong>, with most stars within a few thousand light-years of the central plane. Now switch the same stars into a sphere and tilt again. Nothing thins out. That difference is the whole puzzle.</p>
+    </div>
+
+    <div class="answer">
+      <h2>The 20-second version</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><p><strong>It starts round, spinning slightly.</strong> A young galaxy is a roughly spherical cloud of gas with a small net rotation, picked up from the uneven pull of neighbouring matter.</p></div>
+        <div class="step"><span class="n">2</span><p><strong>Gravity pulls it in; spin speeds up.</strong> As the cloud shrinks, rotation quickens — like a skater pulling in their arms — because angular momentum is conserved.</p></div>
+        <div class="step"><span class="n">3</span><p><strong>Gas cools and settles flat.</strong> Colliding gas radiates heat away and keeps sinking, but rotation bars it from falling to the centre. It can only flatten vertically — into a disc, where stars are then born.</p></div>
+      </div>
+      <div class="formula" aria-label="Summary formula">
+        <span class="chip a">spin it can't lose</span><span class="op">+</span>
+        <span class="chip c">heat it can lose</span><span class="op">=</span>
+        <span class="chip">a flat disc</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 1 · COLLAPSE LAB ================= -->
+  <section id="lab">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec">Try it: collapse a cloud</h2></div>
+    <div class="prose">
+      <p>This is the heart of it. Below is a schematic cloud of gas particles under gravity. You control the two ingredients — <span class="hl-amber">how much it spins</span> and <span class="hl-cyan">how well the gas can cool</span> (collide and radiate heat away) — then run time forward and watch the shape it ends up in, from above and from the side.</p>
+    </div>
+
+    <div class="panel">
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" class="preset" data-preset="disc" aria-pressed="true">Gas with spin — a spiral galaxy</button>
+        <button type="button" class="preset" data-preset="nospin" aria-pressed="false">No spin at all</button>
+        <button type="button" class="preset" data-preset="nocool" aria-pressed="false">Can't cool — like dark matter</button>
+      </div>
+      <div class="lab-controls">
+        <div class="ctl">
+          <label for="spin">Spin</label>
+          <input type="range" id="spin" min="0" max="100" value="80" step="1">
+          <span class="val" id="spinVal">80%</span>
+        </div>
+        <div class="ctl">
+          <label for="cool">Cooling</label>
+          <input type="range" id="cool" min="0" max="100" value="90" step="1">
+          <span class="val" id="coolVal">90%</span>
+        </div>
+      </div>
+      <canvas id="labCanvas" height="340" role="img" aria-label="Simulation of a collapsing gas cloud shown top-down on the left and edge-on on the right. Adjust spin and cooling, then press play."></canvas>
+      <div class="lab-foot">
+        <button type="button" class="btn primary" id="playBtn">▶&nbsp; Run collapse</button>
+        <div class="ctl">
+          <label for="time">Time</label>
+          <input type="range" id="time" min="0" max="1000" value="0" step="1">
+          <span class="val" id="timeVal">start</span>
+        </div>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><div class="k">Width</div><div class="v" id="roWidth">—</div></div>
+        <div><div class="k">Thickness</div><div class="v" id="roThick">—</div></div>
+        <div><div class="k">Resulting shape</div><div class="v amber" id="roShape">Round cloud</div></div>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"><strong>Gas with spin:</strong> press “Run collapse”. Watch the edge-on view — the cloud flattens dramatically, while the top-down view stays wide and starts rotating fast. That asymmetry is the answer.</p>
+    </div>
+
+    <div class="prose" style="margin-top:22px">
+      <p>Notice what each ingredient does on its own. <strong>Cooling without spin</strong> just makes a smaller, denser ball — gravity wins in every direction equally. <strong>Spin without cooling</strong> stays a puffy, roughly spherical swarm: the particles keep their random up-and-down motions because nothing drains that energy. You need <strong>both</strong> — energy loss to allow collapse, and angular momentum to forbid it in the plane — to get a thin disc.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2 · ANGULAR MOMENTUM ================= -->
+  <section id="spin">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec">Why spin won't let go</h2></div>
+    <div class="two-col">
+      <div class="panel" style="margin-top:0">
+        <canvas id="ringCanvas" height="330" role="img" aria-label="A ring of gas particles orbiting a centre. Shrink the ring with the slider and the particles orbit faster."></canvas>
+        <div class="panel-bar">
+          <div class="ctl" style="flex:1;min-width:230px">
+            <label for="radius">Cloud radius</label>
+            <input type="range" id="radius" min="25" max="100" value="100" step="1" style="flex:1">
+            <span class="val" id="radiusVal">100%</span>
+          </div>
+        </div>
+        <div class="readout" style="grid-template-columns:1fr 1fr" aria-live="polite">
+          <div><div class="k">Sideways speed</div><div class="v" id="roSpeed">1.0×</div></div>
+          <div><div class="k">One full orbit</div><div class="v" id="roPeriod">1.0× as long</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>The skater effect</h3>
+        <p>Each parcel of gas carries <strong>angular momentum</strong> — roughly, its mass × sideways speed × distance from the centre. Collisions between gas parcels can shuffle it around, but the total is very hard to destroy.</p>
+        <div class="eq">L = m × v × r = constant<small>shrink r, and v must grow to compensate</small></div>
+        <p>So as gravity pulls gas inward, its sideways speed climbs. Drag the slider: at a quarter of the radius, the gas moves sideways <strong>four times faster</strong> — and since the circle is also four times smaller, it completes an orbit <strong>sixteen times as often</strong>. Eventually it's moving sideways so fast that it simply <strong>orbits</strong> instead of falling further — gravity bends its path into a circle rather than pulling it to the centre. Physicists call this the <strong>angular-momentum barrier</strong>.</p>
+        <p>That's why the disc has a size at all: each parcel of gas settles at the radius where its spin exactly supports it against gravity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 · TWO DIRECTIONS ================= -->
+  <section id="directions">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec">One direction is blocked. The other isn't.</h2></div>
+    <div class="prose">
+      <p>Rotation only protects the plane the galaxy spins in. Perpendicular to that plane, there's no angular-momentum barrier at all. Pick a direction a gas parcel might try to fall:</p>
+    </div>
+    <div class="dir-tabs" role="group" aria-label="Direction of fall">
+      <button type="button" id="dirDown" aria-pressed="true">↓ &nbsp;Down toward the plane</button>
+      <button type="button" id="dirIn" aria-pressed="false">→ &nbsp;Inward, within the plane</button>
+    </div>
+    <div class="dir-box">
+      <svg viewBox="0 0 800 300" role="img" aria-label="Diagram of a galaxy disc seen edge-on, with a gas parcel either falling toward the plane or orbiting within it.">
+        <defs>
+          <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#4ade9e"/>
+          </marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#ff7a59"/>
+          </marker>
+          <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#f2b544"/>
+          </marker>
+        </defs>
+        <!-- disc -->
+        <ellipse cx="400" cy="170" rx="330" ry="26" fill="rgba(242,181,68,.16)"/>
+        <ellipse cx="400" cy="170" rx="330" ry="9" fill="rgba(242,181,68,.5)"/>
+        <ellipse cx="400" cy="170" rx="52" ry="30" fill="rgba(255,220,150,.75)"/>
+        <text x="400" y="232" text-anchor="middle" fill="#9aa8d0" font-family="IBM Plex Mono, monospace" font-size="13">the disc plane — where stars are born</text>
+        <!-- rotation hint -->
+        <path d="M120,140 A300,44 0 0 1 250,128" fill="none" stroke="#f2b544" stroke-width="2.5" marker-end="url(#arrA)" opacity=".85"/>
+        <text x="128" y="118" fill="#f2b544" font-family="IBM Plex Mono, monospace" font-size="13">rotation</text>
+
+        <!-- down scenario -->
+        <g id="scenDown">
+          <circle cx="590" cy="52" r="9" fill="#4cc9e8"/>
+          <text x="590" y="34" text-anchor="middle" fill="#e8edff" font-size="14" font-weight="600">gas parcel</text>
+          <line x1="590" y1="68" x2="590" y2="148" stroke="#4ade9e" stroke-width="3.5" marker-end="url(#arrG)"/>
+          <text x="612" y="112" fill="#4ade9e" font-size="14.5" font-weight="600">falls freely,</text>
+          <text x="612" y="132" fill="#4ade9e" font-size="14.5" font-weight="600">collides, settles</text>
+        </g>
+        <!-- inward scenario -->
+        <g id="scenIn" opacity="0">
+          <circle cx="640" cy="170" r="9" fill="#4cc9e8"/>
+          <text x="640" y="140" text-anchor="middle" fill="#e8edff" font-size="14" font-weight="600">gas parcel</text>
+          <line x1="622" y1="170" x2="520" y2="170" stroke="#ff7a59" stroke-width="3.5" stroke-dasharray="7 6" marker-end="url(#arrR)"/>
+          <path d="M640,158 A240,30 0 0 0 520,142" fill="none" stroke="#4cc9e8" stroke-width="3"/>
+          <text x="505" y="196" text-anchor="middle" fill="#ff7a59" font-size="14.5" font-weight="600">tries to fall in…</text>
+          <text x="560" y="118" text-anchor="middle" fill="#4cc9e8" font-size="14.5" font-weight="600">…but its sideways speed swings it into orbit</text>
+        </g>
+      </svg>
+      <p class="dir-text" id="dirText" aria-live="polite"><span class="ok">Allowed.</span> Nothing holds gas up above the plane. It falls toward the mid-plane, collides with other gas, radiates the energy away as heat, and its up-and-down bouncing dies out. <strong>Repeat everywhere, and the cloud pancakes.</strong></p>
+    </div>
+    <div class="prose" style="margin-top:22px">
+      <p>Once the gas is flat, stars form out of it — inheriting its orderly, in-plane orbits. Stars rarely collide, so unlike gas they can't cool and sink further; they just keep circling in the disc they were born in. <strong>The flatness is fossilised.</strong> The same process, scaled down, is why the planets of our Solar System all orbit in nearly the same plane.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4 · ANATOMY ================= -->
+  <section id="anatomy">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec">But wait — is the Milky Way really just a disc?</h2></div>
+    <div class="prose">
+      <p>Not quite, and the exceptions prove the rule. Our galaxy is a flat disc <em>embedded</em> in puffier, rounder components — exactly the parts that <strong>couldn't cool</strong> or were born before the disc settled. Toggle each layer:</p>
+    </div>
+    <div class="panel">
+      <div class="layers" role="group" aria-label="Galaxy layers">
+        <button type="button" class="layer-btn" data-layer="disc" aria-pressed="true"><span class="sw" style="background:#f2b544"></span>Thin disc</button>
+        <button type="button" class="layer-btn" data-layer="bulge" aria-pressed="true"><span class="sw" style="background:#ffe1a0"></span>Central bulge</button>
+        <button type="button" class="layer-btn" data-layer="halo" aria-pressed="true"><span class="sw" style="background:#cdd8ff"></span>Stellar halo</button>
+        <button type="button" class="layer-btn" data-layer="dark" aria-pressed="true"><span class="sw" style="background:#7a5cff"></span>Dark-matter halo</button>
+      </div>
+      <svg class="anatomy-svg" viewBox="0 0 800 430" role="img" aria-label="Cross-section of the Milky Way: a thin bright disc and central bulge inside a sparse spherical halo of old stars, all inside a much larger spherical dark-matter halo.">
+        <g id="layer-dark">
+          <circle cx="400" cy="215" r="198" fill="rgba(122,92,255,.13)" stroke="rgba(150,125,255,.55)" stroke-width="1.5" stroke-dasharray="5 7"/>
+          <text x="400" y="34" text-anchor="middle" fill="#b39dff" font-family="IBM Plex Mono, monospace" font-size="13">dark-matter halo — huge, round, invisible</text>
+        </g>
+        <g id="layer-halo"></g>
+        <g id="layer-bulge">
+          <ellipse cx="400" cy="215" rx="64" ry="50" fill="rgba(255,225,160,.4)"/>
+          <ellipse cx="400" cy="215" rx="36" ry="29" fill="rgba(255,238,200,.75)"/>
+        </g>
+        <g id="layer-disc">
+          <ellipse cx="400" cy="215" rx="320" ry="13" fill="rgba(242,181,68,.28)"/>
+          <ellipse cx="400" cy="215" rx="320" ry="4.5" fill="#f2b544"/>
+          <circle cx="565" cy="215" r="5" fill="#4cc9e8" stroke="#070d21" stroke-width="1.5"/>
+          <text x="565" y="192" text-anchor="middle" fill="#4cc9e8" font-family="IBM Plex Mono, monospace" font-size="12.5">the Sun</text>
+        </g>
+      </svg>
+      <p class="layer-desc" id="layerDesc" aria-live="polite"><strong>All layers on.</strong> The bright, flat disc is where the gas cooled and settled — and where nearly all star formation happens. Everything rounder than the disc is made of stuff that never got to cool. Switch layers off to isolate each one.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5 · EXCEPTIONS ================= -->
+  <section id="exceptions">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec">So why aren't <em>all</em> galaxies flat?</h2></div>
+    <div class="prose">
+      <p>Plenty aren't. <strong>Elliptical galaxies</strong> are puffy, roughly spherical swarms of stars with little gas and no orderly disc. The usual culprit is a <strong>merger</strong>: when two spiral galaxies collide, their discs are torn apart, stars are flung onto random tilted orbits, and the neat rotation that kept things flat is scrambled. With little gas left to cool and re-form a disc, the result stays a spheroid.</p>
+    </div>
+    <div class="exc-grid">
+      <div class="panel">
+        <canvas id="mergeCanvas" height="300" role="img" aria-label="Two spiral galaxy discs approach, collide, and merge into a puffy spherical elliptical galaxy."></canvas>
+        <div class="panel-bar">
+          <button type="button" class="btn primary" id="mergeBtn">Merge two spirals</button>
+          <span class="mono" id="mergeLabel" style="font-size:13px;color:var(--panel-muted)" aria-live="polite">two orderly discs</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Flat is a phase, not a law</h3>
+        <p>A galaxy's shape records its history. <strong>Quiet life + plenty of gas</strong> → a thin disc, like the Milky Way. <strong>A violent merger</strong> → a puffy elliptical. And if fresh gas later rains in and cools, even an elliptical can grow a new disc around itself.</p>
+        <p>Dwarf and irregular galaxies sit in between — small, lumpy, and easily disturbed, so they never settle into a clean disc either.</p>
+        <p>So “galaxies are mostly flat” is really “<strong>gas-rich galaxies that have been left alone are flat</strong>” — because cooling plus spin has only one possible outcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec">Predict the shape</h2></div>
+    <div class="prose"><p>Three clouds, three fates. Use the two ingredients — spin and cooling — to call each one.</p></div>
+    <div class="quiz">
+      <div class="q" data-answer="disc">
+        <h3>1. A gas cloud with a slight net spin, free to collide and radiate heat away.</h3>
+        <div class="opts">
+          <button type="button" data-opt="sphere">Stays a sphere</button>
+          <button type="button" data-opt="disc">Flattens into a disc</button>
+          <button type="button" data-opt="ball">Shrinks to a dense ball</button>
+        </div>
+        <p class="fb" aria-live="polite"><strong>A disc.</strong> Cooling lets it collapse; spin forbids collapse in the plane. Only the vertical direction gives way — that's a spiral galaxy in the making.</p>
+      </div>
+      <div class="q" data-answer="sphere">
+        <h3>2. A cloud of dark matter — spinning, but its particles pass through each other and can't radiate.</h3>
+        <div class="opts">
+          <button type="button" data-opt="sphere">Stays a puffy sphere</button>
+          <button type="button" data-opt="disc">Flattens into a disc</button>
+          <button type="button" data-opt="ball">Shrinks to a dense ball</button>
+        </div>
+        <p class="fb" aria-live="polite"><strong>A puffy sphere.</strong> No collisions means no cooling, so random motions never drain away. This is exactly why dark-matter halos are round even around flat galaxies.</p>
+      </div>
+      <div class="q" data-answer="sphere">
+        <h3>3. Two mature spiral galaxies collide and merge, using up most of their gas.</h3>
+        <div class="opts">
+          <button type="button" data-opt="disc">A bigger, flatter disc</button>
+          <button type="button" data-opt="sphere">A puffy elliptical</button>
+          <button type="button" data-opt="ball">A dense ball</button>
+        </div>
+        <p class="fb" aria-live="polite"><strong>A puffy elliptical.</strong> The merger scrambles the orderly disc orbits into random tilts, and with the gas gone there's nothing left to cool and re-flatten.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECAP ================= -->
+  <div class="recap">
+    <h2>The one-sentence answer</h2>
+    <p class="big">Galaxies are flat because their gas could lose its heat but not its spin — so it collapsed everywhere except the plane it was rotating in.</p>
+    <p>Gravity alone would make spheres. Cooling alone would make dense balls. <strong>Cooling plus conserved angular momentum</strong> makes discs — for galaxies, for the Solar System, and for the rings of Saturn. The round parts that remain, like dark-matter halos and elliptical galaxies, are precisely the parts where cooling or orderly spin was missing.</p>
+  </div>
+
+  <footer>Diagrams are schematics, not simulations: particle counts, sizes and timescales are compressed so the mechanism is visible. Real galaxy formation takes billions of years and involves gas inflows, star formation, supernovae and mergers on top of the spin-plus-cooling core shown here.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function rand(a,b){ return a + Math.random()*(b-a); }
+  function gauss(){ return (Math.random()+Math.random()+Math.random()-1.5)/1.5; } // ~[-1,1]
+  function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+
+  /* ---------- canvas sizing ---------- */
+  function fitCanvas(cv){
+    var w = cv.clientWidth || cv.parentElement.clientWidth;
+    var h = parseInt(cv.getAttribute("height"),10) || 340;
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.style.height = h + "px";
+    cv.width = Math.round(w*dpr);
+    cv.height = Math.round(h*dpr);
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {ctx:ctx, w:w, h:h};
+  }
+  var canvases = [];
+  function register(cv, draw){
+    var entry = {cv:cv, draw:draw, visible:true, view:null};
+    entry.view = fitCanvas(cv);
+    canvases.push(entry);
+    return entry;
+  }
+  function refitAll(){
+    canvases.forEach(function(e){
+      e.view = fitCanvas(e.cv);
+      if (e.onResize) e.onResize();
+      e.draw(e.view, 0); // resizing clears the bitmap — repaint the current state at once
+    });
+  }
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refitAll, 120);
+  });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        canvases.forEach(function(c){ if(c.cv===en.target) c.visible = en.isIntersecting; });
+      });
+    }, {rootMargin:"80px"});
+  }
+
+  function starfield(ctx,w,h,seedPts){
+    ctx.fillStyle = "rgba(210,222,255,.55)";
+    for (var i=0;i<seedPts.length;i++){
+      var p = seedPts[i];
+      ctx.globalAlpha = p.a;
+      ctx.beginPath(); ctx.arc(p.x*w, p.y*h, p.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function makeStars(n){
+    var arr=[]; for(var i=0;i<n;i++) arr.push({x:Math.random(),y:Math.random(),r:rand(.5,1.4),a:rand(.15,.7)});
+    return arr;
+  }
+
+  /* ================= HERO GALAXY ================= */
+  var heroPts = [];
+  (function(){
+    for (var i=0;i<1700;i++){
+      var r = Math.pow(Math.random(), 0.62);
+      var theta;
+      if (i % 5 < 2){
+        // diffuse disc stars — fill the plane so it reads as a galaxy, not a necklace
+        theta = rand(0, 6.2832);
+      } else {
+        var arm = (i%2)*Math.PI;
+        theta = arm + r*4.4 + gauss()*0.55*(0.3+r);
+      }
+      var dx = Math.cos(theta)*r, dy = Math.sin(theta)*r;
+      var dz = gauss()*(0.02 + 0.09*(1-r)*(1-r));
+      // matching sphere position
+      var u = rand(-1,1), ph = rand(0,6.2832), s = Math.sqrt(1-u*u);
+      var sr = 0.92*Math.pow(Math.random(),0.4);
+      heroPts.push({
+        dx:dx, dy:dy, dz:dz,
+        sx:s*Math.cos(ph)*sr, sy:s*Math.sin(ph)*sr, sz:u*sr,
+        warm: Math.random() < (1-r)*0.85,
+        size: rand(0.8, 2.3) * (1.2-r*0.5)
+      });
+    }
+  })();
+  var heroStars = makeStars(130);
+  var tiltEl = document.getElementById("tilt"), tiltVal = document.getElementById("tiltVal");
+  var morph = 0, morphTarget = 0, heroAngle = 0;
+  function tiltLabel(v){
+    if (v < 18) return "Face-on";
+    if (v < 45) return "Slightly tilted";
+    if (v < 72) return "Tilted";
+    if (v < 85) return "Nearly edge-on";
+    return "Edge-on";
+  }
+  tiltEl.addEventListener("input", function(){ tiltVal.textContent = tiltLabel(+tiltEl.value); });
+  tiltVal.textContent = tiltLabel(+tiltEl.value);
+  var shapeDisc = document.getElementById("shapeDisc"), shapeSphere = document.getElementById("shapeSphere");
+  function setShape(sphere){
+    morphTarget = sphere ? 1 : 0;
+    shapeDisc.setAttribute("aria-pressed", sphere ? "false" : "true");
+    shapeSphere.setAttribute("aria-pressed", sphere ? "true" : "false");
+  }
+  shapeDisc.addEventListener("click", function(){ setShape(false); });
+  shapeSphere.addEventListener("click", function(){ setShape(true); });
+
+  var heroCanvas = document.getElementById("heroCanvas");
+  function heroHeight(){
+    var w = heroCanvas.clientWidth || heroCanvas.parentElement.clientWidth;
+    heroCanvas.setAttribute("height", w<600 ? "300" : "380");
+  }
+  heroHeight();
+  var heroEntry = register(heroCanvas, function(view, dt){
+    var ctx=view.ctx, w=view.w, h=view.h;
+    ctx.clearRect(0,0,w,h);
+    starfield(ctx,w,h,heroStars);
+    if (!reduced) heroAngle += dt*0.07;
+    morph += (morphTarget-morph)*Math.min(1, dt*3.2);
+    var tilt = (+tiltEl.value)*Math.PI/180;
+    var cosT=Math.cos(tilt), sinT=Math.sin(tilt);
+    var cosA=Math.cos(heroAngle), sinA=Math.sin(heroAngle);
+    var cx=w/2, cy=h/2, scale=Math.min(w*0.44, h*0.86);
+    // central glow
+    var g = ctx.createRadialGradient(cx,cy,0,cx,cy,scale*0.42);
+    g.addColorStop(0,"rgba(255,224,160,.5)");
+    g.addColorStop(0.4,"rgba(242,181,68,.16)");
+    g.addColorStop(1,"rgba(242,181,68,0)");
+    ctx.fillStyle=g;
+    ctx.beginPath(); ctx.arc(cx,cy,scale*0.42,0,6.2832); ctx.fill();
+    var drawn = [];
+    for (var i=0;i<heroPts.length;i++){
+      var p=heroPts[i];
+      var x=lerp(p.dx,p.sx,morph), y=lerp(p.dy,p.sy,morph), z=lerp(p.dz,p.sz,morph);
+      var rx = x*cosA - y*sinA, ry = x*sinA + y*cosA;
+      var sy2 = ry*cosT - z*sinT;
+      var depth = ry*sinT + z*cosT;
+      drawn.push({x:cx+rx*scale, y:cy+sy2*scale, d:depth, p:p});
+    }
+    drawn.sort(function(a,b){ return a.d-b.d; });
+    for (var j=0;j<drawn.length;j++){
+      var q=drawn[j];
+      var alpha = 0.35 + 0.6*((q.d+1)/2);
+      ctx.globalAlpha = clamp(alpha,0.12,0.95);
+      ctx.fillStyle = q.p.warm ? "#ffd9a0" : "#bcd6ff";
+      ctx.beginPath(); ctx.arc(q.x,q.y,q.p.size,0,6.2832); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(154,168,208,.95)";
+    ctx.font="12.5px 'IBM Plex Mono', monospace";
+    ctx.textAlign="left";
+    var heroLabel = morph>0.5
+      ? (w<560 ? "a sphere — thick from every angle" : "a sphere — same thickness from every angle")
+      : (w<560 ? "a disc — thin because it spins" : "a disc — thin only because it spins and cooled");
+    ctx.fillText(heroLabel, 16, 26);
+  });
+
+  heroEntry.onResize = function(){ heroHeight(); heroEntry.view = fitCanvas(heroCanvas); };
+
+  /* ================= COLLAPSE LAB ================= */
+  var labPts=[];
+  (function(){
+    for (var i=0;i<560;i++){
+      var u=rand(-1,1), ph=rand(0,6.2832), s=Math.sqrt(1-u*u);
+      var r=Math.pow(Math.random(),0.45);
+      var x=s*Math.cos(ph)*r, y=s*Math.sin(ph)*r, z=u*r;
+      labPts.push({
+        r0:Math.sqrt(x*x+y*y), th:Math.atan2(y,x), z0:z,
+        jitter:rand(0.85,1.15), size:rand(0.8,2.0), warm:Math.random()
+      });
+    }
+  })();
+  var labStars = makeStars(90);
+  var spinEl=document.getElementById("spin"), coolEl=document.getElementById("cool"), timeEl=document.getElementById("time");
+  var spinVal=document.getElementById("spinVal"), coolVal=document.getElementById("coolVal"), timeVal=document.getElementById("timeVal");
+  var playBtn=document.getElementById("playBtn"), verdict=document.getElementById("verdict");
+  var roWidth=document.getElementById("roWidth"), roThick=document.getElementById("roThick"), roShape=document.getElementById("roShape");
+  var playing=false, labT=0;
+
+  function labParams(){
+    return { spin:+spinEl.value/100, cool:+coolEl.value/100, t:labT };
+  }
+  function labFactors(p){
+    var collapse = p.t * (0.13 + 0.87*p.cool);            // cooling gates how far collapse proceeds
+    var radial = 1 - collapse*(1 - p.spin*0.78)*0.84;     // spin resists in-plane collapse
+    var vertical = 1 - collapse*(0.80 + 0.16*p.spin);     // nothing resists vertical collapse
+    return {collapse:collapse, radial:Math.max(radial,0.05), vertical:Math.max(vertical,0.02)};
+  }
+  function shapeName(p,f){
+    if (p.t < 0.04) return "Round cloud";
+    var ratio = f.vertical / f.radial;
+    if (ratio < 0.22) return "Thin disc";
+    if (ratio < 0.45) return "Flattened disc";
+    if (f.radial < 0.42) return "Dense ball";
+    if (ratio < 0.75) return "Puffy spheroid";
+    return "Roughly spherical";
+  }
+  function updateLabText(){
+    var p=labParams(), f=labFactors(p);
+    spinVal.textContent = spinEl.value+"%";
+    coolVal.textContent = coolEl.value+"%";
+    timeVal.textContent = p.t<0.02 ? "start" : (p.t>0.98 ? "settled" : Math.round(p.t*100)+"%");
+    roWidth.textContent = Math.round(f.radial*100)+"% of start";
+    roThick.textContent = Math.round(f.vertical*100)+"% of start";
+    roShape.textContent = shapeName(p,f);
+  }
+  function verdictFor(preset){
+    if (preset==="disc") return "<strong>Gas with spin:</strong> press “Run collapse”. Watch the edge-on view — the cloud flattens dramatically, while the top-down view stays wide and starts rotating fast. That asymmetry is the answer.";
+    if (preset==="nospin") return "<strong>No spin:</strong> cooling still lets gravity win — but now it wins equally in every direction. The cloud shrinks into a dense ball. Cooling alone doesn't make discs.";
+    if (preset==="nocool") return "<strong>Can't cool:</strong> the cloud spins, yet stays puffy and round. Without collisions to drain energy, random up-and-down motions persist forever. This is why dark-matter halos are spherical.";
+    return "<strong>Your settings:</strong> run the collapse and compare the width and thickness readouts. A disc needs both sliders up — spin to protect the plane, cooling to allow the fall.";
+  }
+  var presetBtns = document.querySelectorAll(".preset");
+  function clearPresets(){ presetBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); }); }
+  presetBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      clearPresets();
+      btn.setAttribute("aria-pressed","true");
+      var k=btn.getAttribute("data-preset");
+      if (k==="disc"){ spinEl.value=80; coolEl.value=90; }
+      if (k==="nospin"){ spinEl.value=0; coolEl.value=90; }
+      if (k==="nocool"){ spinEl.value=80; coolEl.value=4; }
+      labT=0; timeEl.value=0; setPlaying(false);
+      verdict.innerHTML = verdictFor(k);
+      updateLabText();
+    });
+  });
+  [spinEl,coolEl].forEach(function(el){
+    el.addEventListener("input", function(){
+      clearPresets();
+      verdict.innerHTML = verdictFor("custom");
+      updateLabText();
+    });
+  });
+  timeEl.addEventListener("input", function(){
+    labT = +timeEl.value/1000;
+    setPlaying(false);
+    updateLabText();
+  });
+  function setPlaying(on){
+    playing=on;
+    playBtn.innerHTML = on ? "❚❚&nbsp; Pause" : (labT>0.98 ? "↻&nbsp; Run again" : "▶&nbsp; Run collapse");
+  }
+  playBtn.addEventListener("click", function(){
+    if (playing){ setPlaying(false); return; }
+    if (labT>0.98){ labT=0; timeEl.value=0; }
+    setPlaying(true);
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    labT=0; timeEl.value=0; setPlaying(false); updateLabText();
+  });
+
+  var labCanvas=document.getElementById("labCanvas");
+  function labHeight(){
+    var w = labCanvas.clientWidth || labCanvas.parentElement.clientWidth;
+    labCanvas.setAttribute("height", w<600 ? "520" : "340");
+  }
+  labHeight();
+  var labEntry = register(labCanvas, function(view, dt){
+    var ctx=view.ctx, w=view.w, h=view.h;
+    ctx.clearRect(0,0,w,h);
+    starfield(ctx,w,h,labStars);
+    if (playing){
+      labT = Math.min(1, labT + dt/6.5);
+      timeEl.value = Math.round(labT*1000);
+      if (labT>=1) setPlaying(false);
+      updateLabText();
+    }
+    var p=labParams(), f=labFactors(p);
+    // differential rotation: inner particles orbit faster; faster still once collapsed
+    var spinRate = p.spin * (0.25 + 1.5*f.collapse);
+    var stacked = w<600;
+    var panels = stacked
+      ? [{cx:w/2, cy:h*0.26, s:Math.min(w*0.42,h*0.21), mode:"top"},
+         {cx:w/2, cy:h*0.74, s:Math.min(w*0.42,h*0.21), mode:"edge"}]
+      : [{cx:w*0.26, cy:h*0.52, s:Math.min(w*0.215,h*0.40), mode:"top"},
+         {cx:w*0.74, cy:h*0.52, s:Math.min(w*0.215,h*0.40), mode:"edge"}];
+    // divider
+    ctx.strokeStyle="rgba(140,160,230,.22)"; ctx.lineWidth=1;
+    ctx.beginPath();
+    if (stacked){ ctx.moveTo(18,h/2); ctx.lineTo(w-18,h/2); }
+    else { ctx.moveTo(w/2,18); ctx.lineTo(w/2,h-18); }
+    ctx.stroke();
+
+    panels.forEach(function(panel){
+      // plane guide for edge view
+      if (panel.mode==="edge"){
+        ctx.strokeStyle="rgba(242,181,68,.35)"; ctx.setLineDash([4,5]);
+        ctx.beginPath(); ctx.moveTo(panel.cx-panel.s*1.12,panel.cy); ctx.lineTo(panel.cx+panel.s*1.12,panel.cy); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      for (var i=0;i<labPts.length;i++){
+        var pt=labPts[i];
+        if (!reduced || playing) pt.th += dt*spinRate*0.55/(pt.r0*f.radial+0.38);
+        var r = pt.r0*f.radial*pt.jitter;
+        var x = Math.cos(pt.th)*r;
+        var y = Math.sin(pt.th)*r;
+        var z = pt.z0*f.vertical;
+        var sx, sy;
+        if (panel.mode==="top"){ sx=panel.cx+x*panel.s; sy=panel.cy+y*panel.s; }
+        else { sx=panel.cx+x*panel.s; sy=panel.cy-z*panel.s; }
+        // gas (cyan) becomes stars (amber) as it cools into the plane
+        var settled = f.collapse*p.cool*(1-Math.min(1,Math.abs(pt.z0)*1.6));
+        ctx.globalAlpha = 0.5+0.45*pt.warm;
+        ctx.fillStyle = settled>0.45 && pt.warm>0.35 ? "#ffd9a0" : (settled>0.2 ? "#9fd8ee" : "#6fc3e8");
+        ctx.beginPath(); ctx.arc(sx,sy,pt.size,0,6.2832); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      // centre
+      var g=ctx.createRadialGradient(panel.cx,panel.cy,0,panel.cx,panel.cy,panel.s*0.3);
+      g.addColorStop(0,"rgba(255,224,160,.55)"); g.addColorStop(1,"rgba(255,224,160,0)");
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(panel.cx,panel.cy,panel.s*0.3,0,6.2832); ctx.fill();
+      // rotation arrow (top view)
+      if (panel.mode==="top" && p.spin>0.03){
+        ctx.strokeStyle="rgba(242,181,68,.9)"; ctx.lineWidth=2.2;
+        ctx.beginPath(); ctx.arc(panel.cx,panel.cy,panel.s*1.08,-2.5,-1.75); ctx.stroke();
+        var ax=panel.cx+Math.cos(-1.75)*panel.s*1.08, ay=panel.cy+Math.sin(-1.75)*panel.s*1.08;
+        ctx.fillStyle="#f2b544";
+        ctx.beginPath();
+        ctx.moveTo(ax+9,ay+2); ctx.lineTo(ax-3,ay-6); ctx.lineTo(ax-2,ay+8);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle="rgba(154,168,208,.95)";
+      ctx.font="12.5px 'IBM Plex Mono', monospace";
+      ctx.textAlign="center";
+      var labelY = stacked ? panel.cy-panel.s-16 : 26;
+      ctx.fillText(panel.mode==="top" ? "TOP-DOWN — stays wide, spins up" : "EDGE-ON — flattens", panel.cx, labelY);
+    });
+  });
+  labEntry.onResize = function(){ labHeight(); labEntry.view = fitCanvas(labCanvas); };
+  updateLabText();
+
+  /* ================= ANGULAR MOMENTUM RING ================= */
+  var radiusEl=document.getElementById("radius"), radiusVal=document.getElementById("radiusVal");
+  var roSpeed=document.getElementById("roSpeed"), roPeriod=document.getElementById("roPeriod");
+  var ringAngle=0, ringStars=makeStars(70);
+  function updateRingText(){
+    var r=+radiusEl.value/100;
+    radiusVal.textContent=radiusEl.value+"%";
+    roSpeed.textContent=(1/r).toFixed(1)+"× faster";
+    roPeriod.textContent=(r*r).toFixed(2).replace(/0$/,"")+"× as long";
+  }
+  radiusEl.addEventListener("input", updateRingText);
+  updateRingText();
+  register(document.getElementById("ringCanvas"), function(view, dt){
+    var ctx=view.ctx,w=view.w,h=view.h;
+    ctx.clearRect(0,0,w,h);
+    starfield(ctx,w,h,ringStars);
+    var rFrac=+radiusEl.value/100;
+    var cx=w/2, cy=h/2, R=Math.min(w,h)*0.40*rFrac;
+    var omega = 0.55/(rFrac*rFrac);
+    if (!reduced) ringAngle += dt*omega;
+    // faint original radius
+    ctx.strokeStyle="rgba(140,160,230,.3)"; ctx.setLineDash([4,6]); ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.arc(cx,cy,Math.min(w,h)*0.40,0,6.2832); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle="rgba(242,181,68,.55)"; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,6.2832); ctx.stroke();
+    // centre mass
+    var g=ctx.createRadialGradient(cx,cy,0,cx,cy,44);
+    g.addColorStop(0,"rgba(255,224,160,.8)"); g.addColorStop(1,"rgba(255,224,160,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,44,0,6.2832); ctx.fill();
+    ctx.fillStyle="#ffe6b3"; ctx.beginPath(); ctx.arc(cx,cy,7,0,6.2832); ctx.fill();
+    // particles
+    for (var i=0;i<64;i++){
+      var a=ringAngle + i/64*6.2832;
+      var rr=R*(1+0.05*Math.sin(i*7.3));
+      ctx.fillStyle=i%5===0?"#ffd9a0":"#9fd8ee";
+      ctx.globalAlpha=.9;
+      ctx.beginPath(); ctx.arc(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr, 2.4, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    // velocity arrow on one parcel
+    var a0=ringAngle;
+    var px=cx+Math.cos(a0)*R, py=cy+Math.sin(a0)*R;
+    var vLen=26/rFrac;
+    var tx=-Math.sin(a0), ty=Math.cos(a0);
+    ctx.strokeStyle="#4cc9e8"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+tx*vLen,py+ty*vLen); ctx.stroke();
+    ctx.fillStyle="#4cc9e8";
+    ctx.beginPath();
+    ctx.moveTo(px+tx*(vLen+11), py+ty*(vLen+11));
+    ctx.lineTo(px+tx*vLen - ty*6, py+ty*vLen + tx*6);
+    ctx.lineTo(px+tx*vLen + ty*6, py+ty*vLen - tx*6);
+    ctx.closePath(); ctx.fill();
+    ctx.font="13px 'IBM Plex Mono', monospace"; ctx.textAlign="left";
+    ctx.fillText("sideways speed v", clamp(px+tx*vLen+8,8,w-140), clamp(py+ty*vLen,18,h-10));
+    // gravity arrow inward
+    var gx=cx+Math.cos(a0+2.4)*R, gy=cy+Math.sin(a0+2.4)*R;
+    var ix=-Math.cos(a0+2.4), iy=-Math.sin(a0+2.4);
+    ctx.strokeStyle="#ff7a59"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(gx,gy); ctx.lineTo(gx+ix*34,gy+iy*34); ctx.stroke();
+    ctx.fillStyle="#ff7a59";
+    ctx.beginPath();
+    ctx.moveTo(gx+ix*45,gy+iy*45);
+    ctx.lineTo(gx+ix*34 - iy*6, gy+iy*34 + ix*6);
+    ctx.lineTo(gx+ix*34 + iy*6, gy+iy*34 - ix*6);
+    ctx.closePath(); ctx.fill();
+    ctx.fillText("gravity", clamp(gx+ix*52-16,8,w-80), clamp(gy+iy*52,18,h-10));
+    ctx.fillStyle="rgba(154,168,208,.95)";
+    ctx.fillText("L = m·v·r stays fixed", 16, 26);
+  });
+
+  /* ================= DIRECTION TABS ================= */
+  var dirDown=document.getElementById("dirDown"), dirIn=document.getElementById("dirIn");
+  var scenDown=document.getElementById("scenDown"), scenIn=document.getElementById("scenIn");
+  var dirText=document.getElementById("dirText");
+  function setDir(down){
+    dirDown.setAttribute("aria-pressed", down?"true":"false");
+    dirIn.setAttribute("aria-pressed", down?"false":"true");
+    scenDown.setAttribute("opacity", down?"1":"0");
+    scenIn.setAttribute("opacity", down?"0":"1");
+    dirText.innerHTML = down
+      ? "<span class=\"ok\">Allowed.</span> Nothing holds gas up above the plane. It falls toward the mid-plane, collides with other gas, radiates the energy away as heat, and its up-and-down bouncing dies out. <strong>Repeat everywhere, and the cloud pancakes.</strong>"
+      : "<span class=\"no\">Blocked.</span> Falling inward means spinning faster (angular momentum again), so the parcel swings around the centre in an orbit instead of reaching it. <strong>The plane is protected by rotation — that's why the disc stays wide.</strong>";
+  }
+  dirDown.addEventListener("click", function(){ setDir(true); });
+  dirIn.addEventListener("click", function(){ setDir(false); });
+
+  /* ================= ANATOMY ================= */
+  (function(){
+    var halo=document.getElementById("layer-halo");
+    var ns="http://www.w3.org/2000/svg";
+    for (var i=0;i<150;i++){
+      var a=rand(0,6.2832), rr=60+Math.pow(Math.random(),0.7)*140;
+      var c=document.createElementNS(ns,"circle");
+      c.setAttribute("cx", 400+Math.cos(a)*rr*1.05);
+      c.setAttribute("cy", 215+Math.sin(a)*rr*0.88);
+      c.setAttribute("r", rand(1,2.4));
+      c.setAttribute("fill","#cdd8ff");
+      c.setAttribute("opacity", rand(0.25,0.8));
+      halo.appendChild(c);
+    }
+  })();
+  var layerInfo={
+    disc:"<strong>Thin disc.</strong> Cooled gas, settled flat, still forming stars. This is the part the spin-plus-cooling story explains — and where the Sun lives, about 26,000 light-years from the centre.",
+    bulge:"<strong>Central bulge.</strong> A puffier swarm of mostly old stars around the centre, built early and stirred by mergers. Stars can't collide and cool, so the bulge never flattened.",
+    halo:"<strong>Stellar halo.</strong> A sparse, roughly spherical shell of ancient stars on wildly tilted orbits — many likely stripped from small galaxies the Milky Way absorbed. No gas, no cooling, no flattening.",
+    dark:"<strong>Dark-matter halo.</strong> By far the most massive part, and almost perfectly round. Dark matter doesn't collide or radiate, so it could never shed energy and settle into the disc — it stays a sphere, and the disc spins inside it."
+  };
+  var layerDesc=document.getElementById("layerDesc");
+  var layerBtns=document.querySelectorAll(".layer-btn");
+  layerBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key=btn.getAttribute("data-layer");
+      var on=btn.getAttribute("aria-pressed")==="true";
+      btn.setAttribute("aria-pressed", on?"false":"true");
+      document.getElementById("layer-"+key).style.opacity = on?0:1;
+      layerDesc.innerHTML = layerInfo[key] + (on ? " <em>(Layer hidden — tap again to bring it back.)</em>" : "");
+    });
+  });
+
+  /* ================= MERGER ================= */
+  var mergePts=[];
+  (function(){
+    for (var i=0;i<760;i++){
+      var gal=i%2, r=Math.pow(Math.random(),0.6);
+      var th = (i%5<2) ? rand(0,6.2832) : (gal*Math.PI + r*4.2 + gauss()*0.55);
+      // final spheroid position
+      var u=rand(-1,1), ph=rand(0,6.2832), s=Math.sqrt(1-u*u), sr=0.78*Math.pow(Math.random(),0.42);
+      mergePts.push({
+        gal:gal, dx:Math.cos(th)*r*0.44, dy:Math.sin(th)*r*0.44, dz:gauss()*0.035,
+        fx:s*Math.cos(ph)*sr*1.12, fy:s*Math.sin(ph)*sr*0.82, fz:u*sr*0.7,
+        size:rand(0.8,2), warm:Math.random()<0.6
+      });
+    }
+  })();
+  var mergeStars=makeStars(80);
+  var mergePhase=0, merging=false, mergeAngle=0;
+  var mergeBtn=document.getElementById("mergeBtn"), mergeLabel=document.getElementById("mergeLabel");
+  mergeBtn.addEventListener("click", function(){
+    if (merging) return;
+    if (mergePhase>=1){ mergePhase=0; mergeLabel.textContent="two orderly discs"; mergeBtn.textContent="Merge two spirals"; return; }
+    if (reduced){ mergePhase=1; mergeLabel.textContent="one puffy elliptical"; mergeBtn.textContent="Reset"; return; }
+    merging=true;
+    mergeLabel.textContent="colliding…";
+  });
+  register(document.getElementById("mergeCanvas"), function(view, dt){
+    var ctx=view.ctx,w=view.w,h=view.h;
+    ctx.clearRect(0,0,w,h);
+    starfield(ctx,w,h,mergeStars);
+    if (merging){
+      mergePhase=Math.min(1, mergePhase+dt/4.2);
+      if (mergePhase>=1){ merging=false; mergeLabel.textContent="one puffy elliptical"; mergeBtn.textContent="Reset"; }
+      else if (mergePhase>0.45) mergeLabel.textContent="orbits scrambling…";
+    }
+    if (!reduced) mergeAngle+=dt*0.25;
+    var cx=w/2, cy=h/2, scale=Math.min(w*0.46,h*0.88);
+    var approach=clamp(mergePhase/0.45,0,1);
+    var scramble=clamp((mergePhase-0.4)/0.6,0,1);
+    scramble=scramble*scramble*(3-2*scramble);
+    var tilt=0.82, cosT=Math.cos(tilt), sinT=Math.sin(tilt);
+    // glowing cores that merge into one
+    [-1,1].forEach(function(side){
+      var gx=cx+side*0.50*(1-approach)*scale;
+      var gg=ctx.createRadialGradient(gx,cy,0,gx,cy,scale*0.20);
+      gg.addColorStop(0,"rgba(255,224,160,.55)"); gg.addColorStop(1,"rgba(255,224,160,0)");
+      ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(gx,cy,scale*0.20,0,6.2832); ctx.fill();
+    });
+    var drawn=[];
+    for (var i=0;i<mergePts.length;i++){
+      var p=mergePts[i];
+      var sep=(p.gal===0?-1:1)*0.50*(1-approach);
+      var rot=mergeAngle*(p.gal===0?1:-0.8)*(1-scramble)+mergeAngle*0.25*scramble;
+      var cosA=Math.cos(rot), sinA=Math.sin(rot);
+      var dx=p.dx*cosA-p.dy*sinA, dy=p.dx*sinA+p.dy*cosA, dz=p.dz;
+      var fx=p.fx*cosA-p.fy*sinA, fy=p.fx*sinA+p.fy*cosA;
+      var x=lerp(dx+sep,fx,scramble), y=lerp(dy,fy,scramble), z=lerp(dz,p.fz,scramble);
+      var sy=y*cosT-z*sinT, depth=y*sinT+z*cosT;
+      drawn.push({x:cx+x*scale,y:cy+sy*scale,d:depth,p:p});
+    }
+    drawn.sort(function(a,b){return a.d-b.d;});
+    for (var j=0;j<drawn.length;j++){
+      var q=drawn[j];
+      ctx.globalAlpha=clamp(0.35+0.6*((q.d+1)/2),0.15,0.95);
+      ctx.fillStyle=q.p.gal===0?(q.p.warm?"#ffd9a0":"#bcd6ff"):(q.p.warm?"#ffc4a3":"#a8e6ff");
+      ctx.beginPath(); ctx.arc(q.x,q.y,q.p.size,0,6.2832); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  });
+
+  /* ================= QUIZ ================= */
+  document.querySelectorAll(".q").forEach(function(q){
+    var answer=q.getAttribute("data-answer");
+    var fb=q.querySelector(".fb");
+    q.querySelectorAll(".opts button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        q.querySelectorAll(".opts button").forEach(function(b){ b.classList.remove("right","wrong"); });
+        btn.classList.add(btn.getAttribute("data-opt")===answer ? "right" : "wrong");
+        fb.classList.add("show");
+      });
+    });
+  });
+
+  /* ---------- main loop ---------- */
+  // Paint every diagram's initial state immediately, even off-screen, so no
+  // panel is ever blank when scrolled to (or captured) before its first frame.
+  canvases.forEach(function(c){ c.draw(c.view, 0); });
+  if (io) canvases.forEach(function(c){ io.observe(c.cv); });
+  var last=performance.now();
+  function frame(now){
+    var dt=Math.min(0.05,(now-last)/1000); last=now;
+    canvases.forEach(function(c){ if (c.visible) c.draw(c.view, dt); });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
