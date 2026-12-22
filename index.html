@@ -132,7 +132,7 @@
             <a href="https://open.spotify.com/artist/4B4eJsng6v4c88nCIjPABw" target="_blank" rel="noopener noreferrer"><span>Spotify <span class="detail">· Music</span></span><span class="external" aria-hidden="true">↗</span></a>
             <a href="https://www.instagram.com/aldesiddharth/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="external" aria-hidden="true">↗</span></a>
             <a href="https://www.youtube.com/@aldesiddharth" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span class="external" aria-hidden="true">↗</span></a>
-            <a href="https://github.com/Sidhue96" target="_blank" rel="noopener noreferrer"><span>GitHub <span class="detail">· Code</span></span><span class="external" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/aldesiddharth" target="_blank" rel="noopener noreferrer"><span>GitHub <span class="detail">· Code</span></span><span class="external" aria-hidden="true">↗</span></a>
           </div>
         </aside>
       </section>
@@ -158,7 +158,7 @@
     </main>
     <footer>
       <span>© Siddharth Ramesh</span>
-      <a href="https://github.com/Sidhue96/blogs" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/aldesiddharth/blogs" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
     </footer>
   </div>
   <script>
@@ -207,7 +207,7 @@
         }
       }
       try {
-        const response = await fetch("https://api.github.com/repos/Sidhue96/blogs/git/trees/main?recursive=1", { headers: { Accept: "application/vnd.github+json" } });
+        const response = await fetch("https://api.github.com/repos/aldesiddharth/blogs/git/trees/main?recursive=1", { headers: { Accept: "application/vnd.github+json" } });
         if (!response.ok) return;
         const data = await response.json();
         if (!Array.isArray(data.tree) || data.truncated) return;
