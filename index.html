@@ -65,7 +65,13 @@
     .post:hover { border-color: var(--accent); transform: translateY(-2px); }
     .post:focus-visible { outline-offset: 4px; }
     .post-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-    .cover { position: relative; overflow: hidden; min-height: 290px; background: #101925 url("https://upload.wikimedia.org/wikipedia/commons/d/d4/M101_-_Detail.jpg") center / cover no-repeat; }
+    .cover { position: relative; overflow: hidden; min-height: 290px; background: var(--accent-bg); }
+    .cover img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+    .cover-heartbreak img { object-position: 50% 45%; }
+    .post:not(.post-featured) { flex-direction: column; }
+    .post:not(.post-featured) .cover { width: 100%; min-height: 0; aspect-ratio: 16 / 10; flex-shrink: 0; }
+    .post:not(.post-featured) .post-body { flex: 1; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px 18px; }
     .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(0,0,0,.42), transparent 30%); }
     .credit { color: #fff; text-shadow: 0 1px 3px #000; font-size: .69rem; position: absolute; z-index: 1; left: 15px; bottom: 11px; }
     .post-body { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 32px; gap: 14px; width: 100%; }
@@ -182,7 +188,10 @@
           <!-- Curated cards always work, including when JavaScript or GitHub's API is unavailable.
                To pin another article here, copy the markup and set data-path and href to its repo path. -->
           <a class="post post-featured" href="./Why%20Galaxies%20Are%20Flat/index.html" data-path="Why Galaxies Are Flat/index.html">
-            <figure class="cover" role="img" aria-label="Hubble image of the spiral galaxy Messier 101"><figcaption class="credit">M101 · NASA / ESA, Hubble</figcaption></figure>
+            <figure class="cover">
+              <img src="./assets/covers/galaxies.jpg" alt="Hubble image of the spiral galaxy Messier 101" width="1280" height="664" loading="lazy">
+              <figcaption class="credit">M101 · NASA / ESA, Hubble</figcaption>
+            </figure>
             <div class="post-body">
               <span class="post-category">Astrophysics · Interactive essay</span>
               <h3>Why are galaxies flat, not spheres?</h3>
@@ -191,6 +200,10 @@
             </div>
           </a>
           <a class="post" href="./The%20Marvelous%20Ability%20of%20Your%20Brain%20to%20Comprehend%20Space%20and%20Time/index.html" data-path="The Marvelous Ability of Your Brain to Comprehend Space and Time/index.html">
+            <figure class="cover">
+              <img src="./assets/covers/brain.jpg" alt="Fluorescence microscopy of neurons in the hippocampus" width="960" height="538" loading="lazy">
+              <figcaption class="credit">Demarchi, Bertocchi &amp; Oberto · CC BY-SA 4.0</figcaption>
+            </figure>
             <div class="post-body">
               <span class="post-category">Neuroscience · Interactive essay</span>
               <h3>The Marvelous Ability of Your Brain to Comprehend Space and Time</h3>
@@ -200,6 +213,10 @@
             </div>
           </a>
           <a class="post" href="./The%20Strange%20Thing%20About%20Heartbreak/index.html" data-path="The Strange Thing About Heartbreak/index.html">
+            <figure class="cover cover-heartbreak">
+              <img src="./assets/covers/heartbreak.jpg" alt="A lone woman standing at a window, painted by Caspar David Friedrich" width="960" height="1398" loading="lazy">
+              <figcaption class="credit">C. D. Friedrich · Woman at a Window</figcaption>
+            </figure>
             <div class="post-body">
               <span class="post-category">Personal essay</span>
               <h3>The strange thing about heartbreak</h3>
@@ -209,6 +226,10 @@
             </div>
           </a>
           <a class="post" href="./Love%2C%20Time%2C%20and%20the%20Quiet%20After/index.html" data-path="Love, Time, and the Quiet After/index.html">
+            <figure class="cover">
+              <img src="./assets/covers/love.jpg" alt="Two figures in a forest contemplating the moon, painted by Caspar David Friedrich" width="1030" height="793" loading="lazy">
+              <figcaption class="credit">C. D. Friedrich · Man and Woman Contemplating the Moon</figcaption>
+            </figure>
             <div class="post-body">
               <span class="post-category">Personal essay</span>
               <h3>Love, Time, and the Quiet After</h3>
@@ -233,13 +254,18 @@
     </main>
     <footer>
       <span>© Siddharth Ramesh</span>
-      <a href="https://github.com/aldesiddharth/blogs" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="footer-links">
+        <a href="https://github.com/aldesiddharth/blogs/blob/main/assets/covers/CREDITS.md" target="_blank" rel="noopener noreferrer">Cover image credits</a>
+        <a href="https://github.com/aldesiddharth/blogs" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </footer>
   </div>
   <script>
     // No build step needed: discover new articles in the public repository.
     // Convention: create a folder per article, with its own index.html.
     // Optional: give the article a <title> and meta name="description" for the card.
+    // Include a cover.webp/jpg/jpeg/png/avif in its folder, or set meta name="cover-image" or property="og:image".
+    // Otherwise the local notebook cover is used.
     // The curated cards above remain visible even if GitHub's public API is rate-limited.
     (async function () {
       const list = document.getElementById("posts");
@@ -250,11 +276,22 @@
         return name.replace(/[-_]+/g, " ").replace(/^\w/, c => c.toUpperCase());
       };
       const toHref = path => "./" + path.split("/").map(encodeURIComponent).join("/");
-      function makeCard(path) {
+      function makeCard(path, imagePath) {
         const link = document.createElement("a");
         link.className = "post";
         link.dataset.path = path;
         link.href = toHref(path);
+        const cover = document.createElement("figure");
+        cover.className = "cover";
+        const image = document.createElement("img");
+        const fallback = new URL("./assets/covers/notebook.jpg", document.baseURI).href;
+        image.alt = "";
+        image.loading = "lazy";
+        image.addEventListener("error", () => {
+          if (image.src !== fallback) image.src = fallback;
+        });
+        image.src = imagePath ? toHref(imagePath) : fallback;
+        cover.append(image);
         const body = document.createElement("div");
         body.className = "post-body";
         const title = document.createElement("h3");
@@ -265,7 +302,7 @@
         read.className = "read";
         read.textContent = "Read article →";
         body.append(title, description, read);
-        link.append(body);
+        link.append(cover, body);
         list.append(link);
         // Enhance the fallback card with metadata from the published article.
         if (location.protocol === "https:" || location.protocol === "http:") {
@@ -276,6 +313,13 @@
             const doc = new DOMParser().parseFromString(html, "text/html");
             const actualTitle = doc.querySelector("title")?.textContent.trim();
             const summary = doc.querySelector('meta[name="description"]')?.content.trim();
+            const customCover = doc.querySelector('meta[name="cover-image"], meta[property="og:image"]')?.content.trim();
+            if (customCover) {
+              try {
+                const url = new URL(customCover, link.href);
+                if (url.protocol === "https:" || url.protocol === "http:") image.src = url.href;
+              } catch (_) { /* Use the existing cover. */ }
+            }
             if (actualTitle) title.textContent = actualTitle;
             if (summary) { description.textContent = summary; description.hidden = false; }
           }).catch(() => {});
@@ -292,7 +336,13 @@
           if (parts.some(p => p.startsWith(".") || p.startsWith("_"))) return false;
           return parts.length >= 2 && parts[parts.length - 1] === "index.html";
         }).map(item => item.path).filter(path => !existing.has(path)).sort((a, b) => a.localeCompare(b));
-        articles.forEach(makeCard);
+        const files = new Set(data.tree.filter(item => item.type === "blob").map(item => item.path));
+        articles.forEach(path => {
+          const folder = path.slice(0, path.lastIndexOf("/") + 1);
+          const coverPath = ["cover.webp", "cover.jpg", "cover.jpeg", "cover.png", "cover.avif"]
+            .map(name => folder + name).find(candidate => files.has(candidate));
+          makeCard(path, coverPath);
+        });
         const total = list.children.length;
         count.textContent = total + (total === 1 ? " article" : " articles");
       } catch (_) { /* Keep the static article cards if discovery fails. */ }
@@ -300,4 +350,3 @@
   </script>
 </body>
 </html>
-
