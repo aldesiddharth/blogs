@@ -1,4 +1,4 @@
-import {api,firebase} from './reader-config.js'
+import {api,firebase} from './reader-config.js?v=2'
 const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
 const end=document.querySelector('.journal-nav-end,.essay-nav') || document.querySelector('main footer')
 const sheet=el('link')
