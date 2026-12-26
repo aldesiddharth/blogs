@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS applause(post TEXT, actor TEXT, n INTEGER CHECK(n BETWEEN 1 AND 50), PRIMARY KEY(post, actor));
+CREATE TABLE IF NOT EXISTS marks(post TEXT, actor TEXT, quote TEXT, PRIMARY KEY(post,actor,quote));
+CREATE TABLE IF NOT EXISTS responses(id INTEGER PRIMARY KEY AUTOINCREMENT, post TEXT, actor TEXT, name TEXT, body TEXT, quote TEXT, parent INTEGER, state TEXT);
+CREATE INDEX IF NOT EXISTS by_post ON responses(post,state,id);
+CREATE TABLE IF NOT EXISTS blocked(actor TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, minute INTEGER, n INTEGER);
+CREATE INDEX IF NOT EXISTS expiry ON limits(minute);

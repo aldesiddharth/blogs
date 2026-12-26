@@ -1,0 +1,11 @@
+name = "aldesiddharth-readers"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+[vars]
+ORIGIN = "https://aldesiddharth.github.io"
+PROJECT = "REPLACE_FIREBASE_PROJECT_ID"
+ADMIN = "REPLACE_FIREBASE_UID"
+[[d1_databases]]
+binding = "DB"
+database_name = "journal"
+database_id = "REPLACE_D1_ID"

@@ -1,0 +1,15 @@
+::highlight(journal){background:#f7da80;color:#302412}
+.journal-reader{max-width:720px;margin:36px auto;padding:22px 0;border-top:1px solid #8885;font:15px/1.55 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;color:inherit;letter-spacing:normal}
+.journal-reader button,.journal-reader textarea{font:inherit;color:inherit;background:transparent;border:1px solid #8887;padding:8px 14px;border-radius:22px;cursor:pointer;margin:4px 5px 4px 0;min-height:40px;touch-action:manipulation}
+.journal-reader button:hover,.journal-reader button:focus-visible{background:#8882}
+.journal-reader button:disabled{opacity:.6}
+.journal-reader textarea{display:block;box-sizing:border-box;width:100%;min-height:100px;border-radius:12px;cursor:text}
+.journal-reader strong,.journal-reader summary{display:block;font-weight:600;margin:16px 0 8px}
+.journal-reader summary{cursor:pointer;display:list-item}
+.journal-reader blockquote{margin:10px 0;padding:4px 14px;border-left:3px solid #d1a53a;font:italic 17px/1.6 Georgia,serif;color:inherit}
+.jr-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.jr-comment{padding:16px 0;border-top:1px solid #8884;margin-top:14px;white-space:pre-wrap}
+.jr-comment button{font-size:13px;padding:4px 9px}
+.journal-reader.jr-popup{position:absolute;z-index:9999;background:#202322;color:white;margin:0;border:0;border-radius:14px;padding:4px 7px;box-shadow:0 4px 18px #0003;max-width:95vw}
+.jr-popup button{border:none;font-size:14px;margin:0;padding:6px 10px}
+::highlight(community){text-decoration:underline #c79c39;background:rgba(235,190,74,.18)}
