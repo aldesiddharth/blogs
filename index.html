@@ -155,6 +155,9 @@
       display: block; text-align: left;
     }
     .release-trigger:hover { opacity: .8; }
+    .release-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
+    .release-presave { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: .89rem; font-weight: 700; padding: 11px 0 0; text-decoration: underline; text-underline-offset: 4px; }
+    .release-presave:hover { opacity: .8; }
     .release-modal {
       --release-ink: #421225;
       --release-paper: #fff3e4;
@@ -323,7 +326,10 @@
             <h3>Listen to aldesiddharth.</h3>
             <p>My songs, released independently. Press play in the Spotify player, or open my artist profile to listen and follow.</p>
             <a class="listen-button" href="https://open.spotify.com/artist/4B4eJsng6v4c88nCIjPABw" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Open in Spotify</a>
-            <button class="release-trigger" id="release-trigger" type="button" aria-haspopup="dialog">Upcoming single: I Want Two</button>
+            <div class="release-links">
+              <button class="release-trigger" id="release-trigger" type="button" aria-haspopup="dialog">I Want Two · 1 January 2027</button>
+              <a class="release-presave" href="https://ditto.fm/i-want-two" target="_blank" rel="noopener noreferrer">Pre-save now <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <iframe class="spotify-frame" title="Listen to aldesiddharth on Spotify" src="https://open.spotify.com/embed/artist/4B4eJsng6v4c88nCIjPABw?utm_source=generator" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
@@ -434,12 +440,12 @@
         <img class="release-art" src="./assets/music/i-want-two.webp" alt="I Want Two album cover by aldesiddharth: a smiling couple with a painting and flowers" width="1254" height="1254" fetchpriority="high">
       </div>
       <div class="release-copy">
-        <p class="release-status">Coming soon · New single</p>
+        <p class="release-status">New single · <time datetime="2027-01-01">1 January 2027</time></p>
         <h2 class="release-title" id="release-title">I Want Two</h2>
         <p class="release-artist">aldesiddharth</p>
         <p class="release-quote" id="release-description">“One life to learn you by heart, one where I know you from the start.”</p>
         <div class="release-actions">
-          <a class="release-spotify" href="https://open.spotify.com/artist/4B4eJsng6v4c88nCIjPABw" target="_blank" rel="noopener noreferrer">Follow on Spotify <span aria-hidden="true">↗</span></a>
+          <a class="release-spotify" href="https://ditto.fm/i-want-two" target="_blank" rel="noopener noreferrer">Pre-save I Want Two <span aria-hidden="true">↗</span></a>
           <button class="release-dismiss" data-release-dismiss type="button">Continue to the journal</button>
         </div>
       </div>
