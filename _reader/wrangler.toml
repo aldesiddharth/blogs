@@ -3,9 +3,9 @@ main = "worker.js"
 compatibility_date = "2026-01-01"
 [vars]
 ORIGIN = "https://aldesiddharth.github.io"
-PROJECT = "REPLACE_FIREBASE_PROJECT_ID"
+PROJECT = "aldesiddharth-blog"
 ADMIN = "REPLACE_FIREBASE_UID"
 [[d1_databases]]
 binding = "DB"
 database_name = "journal"
-database_id = "REPLACE_D1_ID"
+database_id = "70e3d28d-1063-4e54-9c8b-9b2b31e2320d"

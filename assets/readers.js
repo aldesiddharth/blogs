@@ -116,7 +116,7 @@ function journal(){
       else{await navigator.clipboard.writeText(text+' '+url);window.alert('Quote and link copied.')}
       close()
     }))
-    if(data)bar.append(button('Comment',()=>{close();compose(q)}))
+    if(data&&login)bar.append(button('Comment',()=>{close();compose(q)}))
     bar.hidden=false
     bar.style.left=Math.max(6,Math.min(innerWidth-bar.offsetWidth-6,rect.left))+'px'
     bar.style.top=scrollY+(rect.top>100?rect.top-bar.offsetHeight-10:rect.bottom+10)+'px'
@@ -161,7 +161,7 @@ function journal(){
       panel.append(el('div',user.displayName||'Reader'),button('Sign out',()=>logout(auth)),input,
         button('Post response',()=>input.value.trim()?change('write',{body:input.value,quote:attached,parent}):input.focus()))
       if(admin)panel.append(el('strong','Moderation'))
-    }else if(login)panel.append(button('Sign in with Google to respond',login))
+    }else if(login)panel.append(button('Sign in with Google to respond',login),el('small',' Your Google display name will be public.'))
     for(const c of comments){
       const row=el('div')
       row.className='jr-comment'
